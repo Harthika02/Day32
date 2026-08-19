@@ -1,142 +1,150 @@
-import { useState } from "react";
+import React from "react";
 import "./Events.css";
 
-const UPCOMING_EVENTS = [
+const events = [
   {
-    date: "2026-09-14",
-    city: "Chicago, IL",
-    venue: "Global Leadership Summit",
-    topic: "Decisions in the Red Zone",
-    status: "Open",
+    id: 1,
+    title: "Sunday Worship Service",
+    date: "August 23, 2026",
+    time: "9:00 AM - 11:00 AM",
+    location: "Main Church Hall",
+    description:
+      "Join us for a meaningful worship service filled with prayer, guidance, praise, and fellowship.",
+    category: "Worship",
   },
   {
-    date: "2026-10-02",
-    city: "Austin, TX",
-    venue: "HealthTech Forward Conference",
-    topic: "Building the Resilient Team",
-    status: "Few seats left",
+    id: 2,
+    title: "Community Outreach Program",
+    date: "August 29, 2026",
+    time: "10:00 AM - 1:00 PM",
+    location: "Community Center",
+    description:
+      "Come together to serve our local community through food distribution, support, and care.",
+    category: "Outreach",
   },
   {
-    date: "2026-11-19",
-    city: "London, UK",
-    venue: "European Leadership Forum",
-    topic: "Leading Through the Crisis You Didn't Plan For",
-    status: "Open",
+    id: 3,
+    title: "Youth Fellowship",
+    date: "September 5, 2026",
+    time: "4:00 PM - 6:00 PM",
+    location: "Youth Hall",
+    description:
+      "An inspiring gathering for young people featuring fellowship, discussions, activities, and spiritual guidance.",
+    category: "Youth",
   },
   {
-    date: "2027-01-22",
-    city: "Toronto, ON",
-    venue: "National Retail Leadership Conference",
-    topic: "Decisions in the Red Zone",
-    status: "Open",
+    id: 4,
+    title: "Prayer & Guidance Meeting",
+    date: "September 12, 2026",
+    time: "6:00 PM - 7:30 PM",
+    location: "Prayer Hall",
+    description:
+      "A peaceful evening of prayer, reflection, and spiritual guidance for individuals and families.",
+    category: "Prayer",
+  },
+  {
+    id: 5,
+    title: "Family Fellowship Day",
+    date: "September 20, 2026",
+    time: "11:00 AM - 3:00 PM",
+    location: "Church Grounds",
+    description:
+      "A special day for families to connect, share, enjoy activities, and strengthen our community bonds.",
+    category: "Community",
+  },
+  {
+    id: 6,
+    title: "Food & Care Ministry",
+    date: "September 27, 2026",
+    time: "9:30 AM - 12:30 PM",
+    location: "Community Kitchen",
+    description:
+      "Help us provide meals and essential support to families and individuals in need.",
+    category: "Ministry",
   },
 ];
 
-const PAST_EVENTS = [
-  {
-    date: "2026-06-03",
-    city: "New York, NY",
-    venue: "Fortune Most Powerful Women Summit",
-    topic: "Building the Resilient Team",
-  },
-  {
-    date: "2026-04-11",
-    city: "San Francisco, CA",
-    venue: "TEDxPresidio",
-    topic: "Decisions in the Red Zone",
-  },
-  {
-    date: "2026-02-27",
-    city: "Miami, FL",
-    venue: "National Healthcare Executives Forum",
-    topic: "Leading Through the Crisis You Didn't Plan For",
-  },
-  {
-    date: "2025-11-08",
-    city: "Denver, CO",
-    venue: "Mountain West HR Conference",
-    topic: "Building the Resilient Team",
-  },
-];
-
-function formatDate(iso) {
-  const d = new Date(`${iso}T00:00:00`);
-  return d.toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
-}
-
-function EventRow({ event, isPast }) {
+const Events = () => {
   return (
-    <div className={`event-row ${isPast ? "is-past" : ""}`}>
-      <span className="event-date">{formatDate(event.date)}</span>
-      <span className="event-main">
-        <span className="event-venue">{event.venue}</span>
-        <span className="event-meta">
-          {event.city} · {event.topic}
-        </span>
-      </span>
-      {!isPast && (
-        <span className={`status-badge ${event.status === "Open" ? "is-open" : "is-limited"}`}>
-          {event.status}
-        </span>
-      )}
+    <div className="events-page">
+
+      {/* Hero Section */}
+      <section className="events-hero">
+        <div className="hero-content">
+          <span>FAITH • GUIDANCE • COMMUNITY</span>
+          <h1>Upcoming Events</h1>
+          <p>
+            Discover upcoming ministry services, community gatherings,
+            outreach programs, and opportunities to grow together in faith.
+          </p>
+        </div>
+      </section>
+
+      {/* Introduction */}
+      <section className="events-intro">
+        <h2>Join Us in Faith & Community</h2>
+        <p>
+          Our events are designed to bring people together through worship,
+          prayer, fellowship, service, and community outreach. Everyone is
+          welcome to participate.
+        </p>
+      </section>
+
+      {/* Events */}
+      <section className="events-section">
+        <div className="events-container">
+
+          {events.map((event) => (
+            <div className="event-card" key={event.id}>
+
+              <div className="event-date">
+                <span className="calendar-icon">📅</span>
+                <p>{event.date}</p>
+              </div>
+
+              <div className="event-content">
+
+                <span className="event-category">
+                  {event.category}
+                </span>
+
+                <h3>{event.title}</h3>
+
+                <p className="event-description">
+                  {event.description}
+                </p>
+
+                <div className="event-details">
+                  <span>🕒 {event.time}</span>
+                  <span>📍 {event.location}</span>
+                </div>
+
+                <button className="event-btn">
+                  Learn More
+                </button>
+
+              </div>
+            </div>
+          ))}
+
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="events-cta">
+        <h2>Be Part of Our Community</h2>
+        <p>
+          Whether you are looking for worship, guidance, fellowship, or a way
+          to serve others, there is a place for you here.
+        </p>
+
+        <button className="cta-btn">
+          Contact Us
+        </button>
+      </section>
+
     </div>
   );
-}
+};
 
-export default function Events() {
-  const [tab, setTab] = useState("upcoming");
-  const events = tab === "upcoming" ? UPCOMING_EVENTS : PAST_EVENTS;
-
-  return (
-    <div className="site">
-      <main>
-        <section className="events-page">
-          <div className="events-header">
-            <p className="eyebrow">On the road</p>
-            <h1 className="section-title">Speaking calendar</h1>
-            <p className="events-sub">
-              Maya speaks at 15–20 events a year, chosen for rooms ready to act on what they
-              hear. Browse upcoming dates or her recent stops below.
-            </p>
-          </div>
-
-          <div className="events-tabs" role="tablist" aria-label="Event timeframe">
-            <button
-              role="tab"
-              aria-selected={tab === "upcoming"}
-              className={`events-tab ${tab === "upcoming" ? "is-active" : ""}`}
-              onClick={() => setTab("upcoming")}
-            >
-              Upcoming
-            </button>
-            <button
-              role="tab"
-              aria-selected={tab === "past"}
-              className={`events-tab ${tab === "past" ? "is-active" : ""}`}
-              onClick={() => setTab("past")}
-            >
-              Past
-            </button>
-          </div>
-
-          <div className="events-list">
-            {events.map((event) => (
-              <EventRow key={`${event.date}-${event.venue}`} event={event} isPast={tab === "past"} />
-            ))}
-          </div>
-
-          <div className="events-footer">
-            <h2>Don't see a date that works?</h2>
-            <p>
-              Reach out with your event dates and Maya's team will confirm availability within
-              two business days.
-            </p>
-            <a className="btn btn-primary" href="mailto:booking@mayaellison.com">
-              Request booking
-            </a>
-          </div>
-        </section>
-      </main>
-    </div>
-  )
-}
+export default Events;

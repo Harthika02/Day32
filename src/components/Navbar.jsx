@@ -9,7 +9,6 @@ function Navbar() {
         <span>SmartLogix<span className="brand-dot">.</span></span>
       </Link>
       <nav className="nav-links" aria-label="Primary navigation">
-        <NavLink to="/">HOME</NavLink>
         <NavLink to="/events">EVENTS</NavLink>
       </nav>
     </header>
